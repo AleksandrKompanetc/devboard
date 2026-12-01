@@ -9,22 +9,33 @@ export default function Sidebar() {
   return (
     <aside className='sidebar'>
       <div className='sidebar-logo'>
-        <div>D</div>
+        <div className='sidebar-logo__icon'>D</div>
         <span>DevBoard</span>
       </div>
 
-      <p className='sidebar-section-title'>WORKSPACE</p>
+      <p className='sidebar-section__title'>WORKSPACE</p>
 
       <nav className='sidebar-navigation'>
         {navigation.map((item) => (
-          <button></button>
+          <button
+            key={item.label}
+            className={`sidebar-link ${
+              item.label === 'Dashboard'
+                ? 'sidebar-link__active'
+                : ''
+            }`}
+          >
+            <span className='sidebar-icon'>{item.icon}</span>
+            <span>{item.label}</span>
+          </button>
         ))}
       </nav>
-      <div>
-        <div>JD</div>
+
+      <div className='sidebar-bottom'>
+        <div className='sidebar-avatar'>JD</div>
         <div>
-          <p>John Doe</p>
-          <p>Developer</p>
+          <p className='sidebar-user__name'>John Doe</p>
+          <p className='sidebar-user__role'>Developer</p>
         </div>
       </div>
     </aside>
