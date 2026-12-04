@@ -2,13 +2,24 @@ export default function Header() {
   return (
     <header className='header'>
       <div>
-        <p></p>
-        <h1></h1>
-        <p></p>
+        <p className='header-eyebrow'>WORKSPACE / OVERVIEW</p>
+        <h1 className='header-title'>Dashboard</h1>
+        <p className='header-subtitle'>Welcome back, John! Here is your workspace overview.</p>
       </div>
-      <div>
-        <button></button>
-        <button></button>
+      <div className='header-actions'>
+        <button
+          className='header-icon__button'
+          aria-label='Notifications'
+        >
+          ♧
+        </button>
+
+        <button
+          className='header-new__button'
+        >
+          <span>+</span>
+          New Project
+        </button>
       </div>
     </header>
   )
