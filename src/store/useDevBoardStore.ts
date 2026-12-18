@@ -49,6 +49,12 @@ export const useDevBoardStore = create<DevBoardState>()(
             projects: [newProject, ...state.projects], 
           };
         }),
+      updateProjectStatus: (id, status) =>
+        set((state) => ({
+          projects: state.projects.map((project) =>
+            project.id === id ? { ...project, status } : project
+          ),
+        })),
       
     })
   )
