@@ -21,7 +21,35 @@ interface DevBoardState {
 export const useDevBoardStore = create<DevBoardState>()(
   persist(
     (set, get) => ({
+      roadmap: initialRoadmap,
+      tools: initialTools,
+      projects: initialProjects,
 
+      updateRoadmapStatus: (id, status) =>
+        set((state) => ({
+          roadmap: state.roadmap.map((item) =>
+            item.id === id ? { ...item, status } : item
+          ),
+        })),
+      updateToolStatus: (id, status) =>
+        set((state) => ({
+          tools: state.tools.map((tool) =>
+            tool.id === id ? { ...tool, status } : tool
+          ),
+        })),
+      addProject: (projectData) =>
+        set((state) => {
+          const newProject: Project = {
+            ...projectData,
+            id: `proj-${Date.now()}`,
+            createdAt: new Date().toISOString(),
+            status: 'idea',
+          };
+          return { 
+            projects: [newProject, ...state.projects], 
+          };
+        }),
+      
     })
   )
 )
